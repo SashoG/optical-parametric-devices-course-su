@@ -1,5 +1,10 @@
-"""Lecture 08: helpers for WLC-seeded two-stage OPA (1D split-step from 06/spopo.py, radial rings).
-Crystal media via mat07.py (BBO Tamosauskas 2018, MgO:LN Gayer 2008)."""
+"""Лекция 8, Близка ИЧ област. МОДУЛ (библиотека, не се пуска самостоятелно).
+Помощни функции за двустъпален OPA, засяван с бял континуум (лекция 8).
+
+Едномерен split-step модел от spopo.py, приложен по пръстени на гаусовия сноп.
+Кристали чрез mat07.py (BBO Tamošauskas 2018, MgO:LN Gayer 2008).
+Функции: bbo_typeI (ъгъл, показатели, deff), gauss_field, stage (едно стъпало на OPA).
+"""
 import numpy as np, mat07 as m
 from spopo import Crystal, c, eps0
 

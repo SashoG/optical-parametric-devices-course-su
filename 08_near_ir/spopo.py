@@ -1,9 +1,14 @@
-"""Lecture 06 model: fs OPG from quantum noise and synchronously pumped OPO (SPOPO).
-1D plane-wave, pump frame, split-step (linear step in frequency domain with full
-dispersion, nonlinear step RK4 in time domain). SI units, lambda in um in Sellmeier.
-Convention (course): E = 1/2 [A exp(i(kz - wt)) + c.c.], I = 1/2 n eps0 c |A|^2.
-Noise: semiclassical (symmetric ordering) - 1/2 photon per mode in signal and idler.
-Materials: MgO:LN (Gayer 2008, via mgoln.py), BIBO (Miyata 2006, via Petrov 2010).
+"""Лекция 8, Близка ИЧ област. МОДУЛ (библиотека, не се пуска самостоятелно).
+Копие на 06_sync_pumped_opo/spopo.py (кодът е еднакъв), за да е папката самостоятелна.
+Модел на фемтосекундна OPG и синхронно напомпван ОПО (лекция 6; копие и в 08).
+
+Едномерен модел с плоски вълни в системата на напомпването, метод split-step:
+линейна стъпка в честотното пространство с пълната дисперсия, нелинейна стъпка RK4 във времето.
+Конвенция: E = ½[A e^{i(kz−ωt)} + к.с.], I = ½ n ε0 c |A|², SI; λ в µm в Sellmeier.
+Шум (полукласически): по ½ фотон на мода в сигнала и допълнителната вълна.
+Материали: MgO:LN (Gayer 2008, чрез mgoln.py), BIBO (Miyata 2006, по Petrov 2010).
+Основни: class Crystal, spopo (обиколки в резонатора), threshold_avg (праг),
+rt_gain (усилване за обиколка), centroid_um (център на спектъра).
 """
 import numpy as np
 from mgoln import ne as n_ln, idler

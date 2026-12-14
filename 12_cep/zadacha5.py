@@ -1,5 +1,9 @@
-"""Лекция 12, задача 5 (Python): извличане на CEP с FTSI от f-2f интерферограма.
-Използва cep12.py и opa.py. Пускане: python zadacha5.py
+"""Лекция 12, Стабилизация на фазата (CEP). ЗАДАЧА С PYTHON (решение).
+Задача 5: извличане на CEP с FTSI от интерферограма f–2f.
+
+Използва cep12.py.
+
+Пускане (от папката на лекцията): python zadacha5.py
 """
 import numpy as np, cep12 as C
 rng = np.random.default_rng(5)

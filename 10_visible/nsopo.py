@@ -1,13 +1,16 @@
-"""Lecture 08 model: nanosecond singly resonant OPO (SRO), round trip by round trip.
-SI units. Course convention: E = 1/2 [A exp(i(kz - wt)) + c.c.], I = 1/2 n eps0 c |A|^2,
-Gamma^2 = 2 ws wi deff^2 Ip / (ns ni np eps0 c^3), dk = kp - ks - ki = 0 (phase matched).
-Assumptions (stated in the reading):
- - pump pulse >> round-trip time: the cavity is sliced in time with step t_rt; the
-   signal at time t is the signal of time t - t_rt after one round trip (quasi-cw passes);
- - plane waves, or a Gaussian pump split into independent radial rings (no diffraction,
-   no walk-off); the signal mode is not imposed -> upper bound for efficiency;
- - linear cavity, single pass of the pump, idler not resonant (starts from 0 every pass);
- - noise: one signal photon per round trip (power hbar ws / t_rt) injected every pass.
+"""Лекция 10, Видима област. МОДУЛ (библиотека, не се пуска самостоятелно).
+Копие на 08_near_ir/nsopo.py (кодът е еднакъв), за да е папката самостоятелна.
+Модел на наносекунден SRO, обиколка по обиколка (лекция 8; копие и в 10).
+
+SI. Конвенция: E = ½[A e^{i(kz−ωt)} + к.с.], I = ½ n ε0 c |A|², Δk = 0 (синхронизъм).
+Допускания (обяснени в четивото):
+  - импулсът на напомпването е много по-дълъг от времето за обиколка: резонаторът се реже
+    на времеви стъпки t_rt и сигналът в момент t идва от момент t − t_rt;
+  - плоски вълни или гаусово напомпване, разделено на независими пръстени
+    (без дифракция и walk-off), затова ефективността е горна граница;
+  - линеен резонатор, едно преминаване на напомпването, допълнителната вълна не резонира;
+  - шум: един фотон на сигнала на обиколка.
+Основни: class NsOPO (threshold, run), bb_threshold_intensity (формула на Brosnan–Byer).
 """
 import numpy as np
 

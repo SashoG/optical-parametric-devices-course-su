@@ -1,6 +1,12 @@
-"""Lecture 04 models: 5% MgO:LiNbO3 (congruent), extraordinary polarisation.
-Sellmeier: Gayer et al., Appl. Phys. B 91, 343 (2008); lambda in um, T in deg C.
-Period thermal expansion: Kim & Smith, J. Appl. Phys. 40, 4637 (1969).
+"""Лекция 6, Синхронно напомпвани ОПО. МОДУЛ (библиотека, не се пуска самостоятелно).
+Копие на 04_cw_opo/mgoln.py (кодът е еднакъв), за да е папката самостоятелна.
+Модел на 5 % MgO:LiNbO3 за непрекъснати ОПО (лекция 4; копия и в 06, 08).
+
+Sellmeier: Gayer et al., Appl. Phys. B 91, 343 (2008), λ в µm, T в °C.
+Топлинно разширение на периода: Kim & Smith, J. Appl. Phys. 40, 4637 (1969).
+Функции: ne, ng (групов показател), period (период при T), idler, dk_um,
+qpm_period, signal_for (сигнал при даден период и T), gain_bw_Hz,
+Gamma2_per_W, Pth_SRO (праг на SRO с гаусови снопове).
 """
 import numpy as np
 from scipy.optimize import brentq

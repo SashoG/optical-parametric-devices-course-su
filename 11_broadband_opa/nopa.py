@@ -1,9 +1,9 @@
-"""Lecture 11: broadband OPA model (collinear and noncollinear), plane waves, small signal.
-Units: wavelengths in um, angles in rad, lengths in m, I in W/m^2.
-Course notation: lp < ls <= li, dk = kp - ks - ki (along the signal), Gamma^2 = 2 ws wi deff^2 Ip/(ns ni np eps0 c^3).
-Crystal model from lecture 07 (mat07.py): BBO Tamosauskas 2018, BIBO Miyata (Petrov 2010).
-NOPA geometry: alpha = pump-signal angle, Omega = signal-idler angle (inside the crystal),
-signal along z', idler direction free (transverse dk = 0).
+"""Лекция 11, Широколентово усилване. МОДУЛ (библиотека, не се пуска самостоятелно).
+Модел на неколинеарен OPA (NOPA) върху mat07.py (лекция 11).
+
+BBO тип I в равнината φ = 90°. Функции: theta_pm, dk_nc (Δk при неколинеарен ъгъл α),
+idler_angle, magic (магически ъгъл), gain (усилване при слаб сигнал),
+fwhm, tl_duration (продължителност без чирп).
 """
 import numpy as np
 from scipy.optimize import brentq

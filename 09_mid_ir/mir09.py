@@ -1,16 +1,12 @@
-"""Lecture 09: mid-IR crystal models (OPU course, Sofia University).
-SI units; wavelengths in um inside Sellmeier functions.
-Course notation: lp < ls <= li, dk = kp - ks - ki,
-Gamma^2 = 2 ws wi deff^2 Ip / (ns ni np eps0 c^3).
-Reuses lecture 07 (mat07.py: BBO, BIBO, LBO, KTP, LGS, MgO:LN) and adds:
-  ZGP  : Zelmon, Hanning, Schunemann, JOSAB 18, 1307 (2001), 2-9 um, 22 C
-         (coefficients as tabulated by refractiveindex.info, formula 2).
-         42m, positive uniaxial; type I = o -> e + e (pump first),
-         deff = d36 sin(2 theta) cos(2 phi), phi = 0.  d36 = 72 pm/V (Tian 2021, as in 07).
-  GaAs : Skauli et al., J. Appl. Phys. 94, 6447 (2003), 0.97-17 um, 22 C (formula 1 of refractiveindex.info).
-         43m, isotropic; OP-GaAs QPM with all fields || <111>: deff = (2/pi)(2/sqrt3) d14, d14 = 94 pm/V
-         (Skauli et al., Opt. Lett. 27, 628 (2002); as in 07 table).
-  MgO:PPLN: Gayer 2008 (as 04-06), deff = (2/pi) d33, d33 = 20.3 pm/V (Shoji 1997, long-wave value) -> 12.9 pm/V.
+"""Лекция 9, Средна ИЧ област. МОДУЛ (библиотека, не се пуска самостоятелно).
+Кристали за средната ИЧ област (лекция 9).
+
+ZGP: Zelmon et al. 2001; тип I = o → e + e, deff = d36 sin2θ, d36 = 72 pm/V.
+GaAs: Skauli et al. 2003; OP-GaAs deff = (2/π)(2/√3) d14 ≈ 69 pm/V.
+PPLN и LGS чрез mat07.py.
+Функции: zgp_theta_I, zgp_deff_I, zgp_walkoff_e, gaas_period, ppln_period, lgs_pm,
+Gamma, eta_idler_max (квантова граница), tpa_limit_um (двуфотонно поглъщане),
+Up_eV (пондеромоторна енергия).
 """
 import sys, os
 import numpy as np

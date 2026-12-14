@@ -1,5 +1,9 @@
-"""Library for lecture 12 (CEP-stable OPAs). SI units, wavelengths in um in Sellmeier functions.
-Course convention: E = 1/2 [A exp(i(kz - wt)) + c.c.];  CEP: E(t) = |A(t)| cos(w0 t + phi_CE)  =>  phi_CE = -arg A.
+"""Лекция 12, Стабилизация на фазата (CEP). МОДУЛ (библиотека, не се пуска самостоятелно).
+Модел за фазата на носещата спрямо обвивката (CEP), лекция 12.
+
+Показатели: стопен кварц, сапфир, CaF2, въздух. Функции: L2pi (дължина за 2π
+приплъзване на CEP), ng, opa_complex (комплексна амплитуда на изхода на OPA),
+f2f_spectrum и ftsi_phase (интерферометър f–2f и извличане на фазата).
 """
 import numpy as np
 from scipy.integrate import solve_ivp

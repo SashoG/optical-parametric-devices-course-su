@@ -1,3 +1,14 @@
+"""Лекция 2, Фазов синхронизъм. МОДУЛ (библиотека, не се пуска самостоятелно).
+Показатели на пречупване и функции за синхронизъм (лекция 2).
+
+Sellmeier (λ в µm):
+  bbo_o, bbo_e    BBO, Tamošauskas et al., OME 8, 1410 (2018), 0,188–5,2 µm
+  bboE_o, bboE_e  BBO, Eimerl et al., JAP 62, 1968 (1987), 0,22–1,06 µm (за сравнение)
+  ktp_x/y/z       KTP, Kato & Takaoka, Appl. Opt. 41, 5040 (2002), 20 °C
+  ln_e            MgO:LN, Gayer et al., APB 91, 343 (2008)
+Други: ne_theta (необикновен показател при ъгъл θ), idler, walkoff (ъгъл на отклонение
+на снопа), dk_bbo (Δk за BBO тип I), theta_pm (ъгъл на синхронизъм).
+"""
 import numpy as np
 c=299792458.0; eps0=8.8541878128e-12
 # BBO: Tamosauskas et al., Opt. Mater. Express 8, 1410 (2018), 0.188-5.2 um

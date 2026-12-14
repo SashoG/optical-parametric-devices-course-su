@@ -1,5 +1,9 @@
-"""Лекция 14, задача 2 (г) (Python): THz спектър от ZnTe при различна дебелина.
-Използва thz14.py и mat07.py. Пускане: python zadacha2.py
+"""Лекция 14, Терахерцово лъчение. ЗАДАЧА С PYTHON (решение).
+Задача 2 (г): THz спектър от ZnTe при различна дебелина на кристала.
+
+Използва thz14.py.
+
+Пускане (от папката на лекцията): python zadacha2.py
 """
 import numpy as np, matplotlib.pyplot as plt, thz14 as T
 nu = np.linspace(0.1, 4.5, 500)

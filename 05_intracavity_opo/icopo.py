@@ -1,15 +1,19 @@
-"""Simple (single-mode, plane-wave, small-depletion) model of a cw intracavity SRO.
-Normalised variables (lecture 05):
-  sigma = g0/L_p        pump rate in units of the laser threshold
-  x     = P_th/P_sat     OPO threshold (intracavity) in units of the laser saturation power
-  P     = P_c/P_th       intracavity pump power in units of the OPO threshold
-  S     = L_NL/L_p       nonlinear (down-conversion) loss in units of the passive pump loss
-  n     = g/L_p          saturated round-trip gain in units of the passive pump loss
-  eps   = SHG loss of the pump at P_c = P_th, in units of L_p (0 = no SHG crystal)
-Rate equations:
-  tau_p dP/dt = P (n - 1 - S - eps*P)
-  tau_s dS/dt = S (P - 1)
-  tau_u dn/dt = sigma - n (1 + x P)
+"""Лекция 5, Вътрешнорезонаторни ОПО. МОДУЛ (библиотека, не се пуска самостоятелно).
+Прост модел на непрекъснат вътрешнорезонаторен SRO (лекция 5).
+
+Едномодов модел с плоски вълни и малко изчерпване. Нормирани величини:
+  sigma = g0/L_p     скорост на напомпване в единици на прага на лазера
+  x     = P_th/P_sat праг на ОПО (вътре в резонатора) в единици на мощността на насищане
+  P     = P_c/P_th   вътрешнорезонаторна мощност на напомпването в единици на прага на ОПО
+  S     = L_NL/L_p   нелинейни загуби (преобразуване) в единици на пасивните загуби
+  n     = g/L_p      наситено усилване за обиколка в единици на пасивните загуби
+  eps   = загуби от удвояване на напомпването при P_c = P_th (0 = без кристал за удвояване)
+Скоростни уравнения:
+  tau_p dP/dt = P (n − 1 − S − eps·P)
+  tau_s dS/dt = S (P − 1)
+  tau_u dn/dt = sigma − n (1 + x·P)
+Функции: steady (стационарно решение), roots (собствени стойности на линеаризацията),
+simulate (числено интегриране), laser_out/laser_opt (лазер с изходно огледало), icsro.
 """
 import numpy as np
 from scipy.integrate import solve_ivp

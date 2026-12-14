@@ -1,21 +1,11 @@
-"""Lecture 14: THz generation with fs pulses (OPU course, Sofia University).
-Own models, SI units unless stated; optical wavelengths in um inside Sellmeier.
-Optical indices:
-  ZnTe : H. H. Li, J. Phys. Chem. Ref. Data 13, 103 (1984), 0.55-30 um (refractiveindex.info formula 4):
-         n^2 = 9.92 + 0.42530/(l^2-0.37766^2) + 8414.13/(l^2-56.5^2)
-  GaP  : Parsons & Coleman, Appl. Opt. 10, 1683 (1971), as Eq. (1) of Wei et al., OME 8, 485 (2018):
-         n^2 = 1 + sum C_j l^2/(l^2-l_j^2), (C,l_j) = (1.39,0.172),(4.131,0.234),(2.57,0.345),(2.056,27.5)
-  GaAs : Skauli et al., J. Appl. Phys. 94, 6447 (2003) (as lecture 09)
-  MgO:LN (e): Gayer et al., APB 91, 343 (2008) via mat07 (as 04-10)
-THz indices (Lorentz oscillator, eps(nu) = eps_inf + S nu_TO^2/(nu_TO^2 - nu^2 - i g nu)):
-  ZnTe : Gallot et al., APL 74, 3450 (1999): eps_inf 7.44, S 2.58, nu_TO 5.32 THz, g 0.025 THz
-         (TO line only; the weak two-phonon lines at 1.6 and 3.7 THz are not modelled)
-  GaP  : long-wave limit of the GaP Sellmeier (eps_inf 9.091, S 2.056, nu_TO = c/27.5 um = 10.90 THz),
-         g 0.048 THz (1.61 cm-1, single-Lorentz fit, Samarasingha & Zollner, arXiv:2105.06662)
-  GaAs : long-wave limit of Skauli (eps_inf 10.86, S 1.9575, nu_TO = c/36.92 um = 8.12 THz),
-         g 0.075 THz assumed (~2.5 cm-1)
-  LN(e): n_THz ~ 4.96 near 1 THz, measured for stoichiometric LN at room temperature (Unferdorben 2015);
-         used together with the MgO:LN optical model (Gayer 2008) -- mixed materials, approximate
+"""Лекция 14, Терахерцово лъчение. МОДУЛ (библиотека, не се пуска самостоятелно).
+Модел за THz генерация чрез оптично изправяне и двуцветна плазма (лекция 14).
+
+Показатели в оптичната област: ZnTe (Li 1984), GaP (Parsons–Coleman), GaAs (Skauli 2003), LN.
+THz област: осцилаторен модел (Gallot 1999 за ZnTe); n_LN(THz) ≈ 4,96 (приблизително).
+Функции: coh_length, or_spectrum (спектър при оптично изправяне), nu_peak_matched,
+manley_rowe, mpa_order, tilt_angle (наклонен фронт в LN), eo_phase (електрооптично
+отчитане), tunnel_rate и two_colour_current (двуцветна плазма).
 """
 import sys, os
 import numpy as np
