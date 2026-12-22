@@ -105,7 +105,7 @@ for dkL, ls_ in ((-np.pi, '--'), (0.0, '-'), (np.pi, ':')):
     ax[0].plot(sc, np.unwrap(ph_s) - np.unwrap(ph_s)[20], color=S, ls=ls_, lw=1.3, label='сигнал, ' + lab)
     ax[0].plot(sc, np.unwrap(ph_i) - np.unwrap(ph_i)[20], color=I, ls=ls_, lw=1.0, marker='o' if dkL == 0 else None, ms=2.5, markevery=4)
     ax[1].plot(sc, eta, color=NAVY, ls=ls_, lw=1.2, label=lab)
-ax[0].annotate('допълнителна вълна (и трите $\\Delta k$)', xy=(1.2, 0.0), xytext=(0.98, -0.095), color=I, fontsize=FS-1.5,
+ax[0].annotate('допълнителна вълна (и трите $\\Delta k$)', xy=(1.2, 0.0), xytext=(1.39, -0.095), ha='right', color=I, fontsize=FS-1.5,
                arrowprops=dict(arrowstyle='-', color=I, lw=0.6))
 ax[0].set_xlabel(r'$I_p/I_{p0}$'); ax[0].set_ylabel('изменение на фазата (rad)')
 ax[0].legend(frameon=False, fontsize=FS-2); ax[0].set_title('(а) фаза на изхода', fontsize=FS)

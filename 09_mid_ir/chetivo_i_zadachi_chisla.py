@@ -58,8 +58,8 @@ R['ppln_period'] = {li: m.ppln_period(1.064, li) for li in [3.0, 3.3, 3.5, 4.0, 
 R['gaas_period'] = {li: m.gaas_period(2.09, li) for li in [4.18, 5.0, 6.0, 8.0, 10.0, 12.0]}
 R['zgp_theta'] = {li: np.degrees(m.zgp_theta_I(2.09, li)) for li in [3.5, 4.0, 4.18, 4.5, 5.0, 6.0, 8.0]}
 
-# ===== Четиво, 4: граница от двуфотонно поглъщане (Eg от лекция 7 / Tian 2021: ZGP 2,0, GaAs 1,42, LGS 3,76 eV) =====
-R['tpa'] = {k: m.tpa_limit_um(E) for k, E in [('ZGP', 2.0), ('GaAs', 1.42), ('LGS', 3.76), ('GaP', 2.26)]}
+# ===== Четиво, 4: граница от двуфотонно поглъщане (Eg от лекция 7 / Tian 2021: ZGP 2,2, GaAs 1,42, LGS 3,76 eV) =====
+R['tpa'] = {k: m.tpa_limit_um(E) for k, E in [('ZGP', 2.2), ('GaAs', 1.42), ('LGS', 3.76), ('GaP', 2.26)]}
 
 # ===== Четиво, 5: силно поле (пондеромоторна енергия) =====
 R['Up'] = {lam: m.Up_eV(1e14, lam) for lam in [0.8, 1.03, 2.0, 3.2, 4.0]}

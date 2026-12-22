@@ -74,7 +74,7 @@ l = np.linspace(0.7, 4.5, 800)
 for (k, Eg), col in zip(T.EG.items(), [S, P, I, '#888888']):
     ax.step(l, T.mpa_order(Eg, l), where='post', color=col, lw=1.8, label=f"{k.replace('GaP (direct)', 'GaP (директна зона)')}, $E_g$ = {Eg} eV".replace('.', ','))
 ax.axvspan(2, 4.4, color='#EEF3FA', zorder=0)
-ax.set_xlabel('λ на напомпването (µm)'); ax.set_ylabel('ред на поглъщането N'); ax.set_ylim(1, 16)
+ax.set_xlabel('λ на напомпването (µm)'); ax.set_ylabel('ред на поглъщането N'); ax.set_ylim(1, 18 if FS <= 10 else 21)   # място за легендата над кривите
 from matplotlib.ticker import MaxNLocator; ax.yaxis.set_major_locator(MaxNLocator(integer=True))
 ax.legend(frameon=False, fontsize=FS-2, loc='upper left', ncol=2); comma(ax); save(fig, 'F4')
 

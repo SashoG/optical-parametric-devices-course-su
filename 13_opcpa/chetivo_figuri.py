@@ -59,7 +59,8 @@ def arrow(ax, x1, y1, x2, y2, col=NAVY, lw=1.4):
 
 # ===== Фиг. F1: CPA и OPCPA =====
 if want('F1'):
-    fig, ax = plt.subplots(figsize=(7.6, 3.6)); ax.axis('off'); ax.set_xlim(0, 10.4); ax.set_ylim(0, 5.0)
+    K = FS/10   # slides (FS = 13): scale the canvas with the font so that the labels stay inside the boxes
+    fig, ax = plt.subplots(figsize=(7.6*K, 3.6*K)); ax.axis('off'); ax.set_xlim(0, 10.4); ax.set_ylim(0, 5.0)
     for row, (y, lab, amp) in enumerate(((3.6, 'CPA', 'лазерен\nусилвател\n(Ti:сапфир)'), (1.0, 'OPCPA', 'OPA\n(BBO, LBO,\nDKDP)'))):
         ax.text(0.0, y+0.95, lab, fontsize=FS*1.1, fontweight='bold', color=NAVY)
         box(ax, 0.0, y-0.4, 1.5, 0.8, 'осцилатор')
@@ -82,7 +83,8 @@ if want('F1'):
 
 # ===== Фиг. F2: чирп =====
 if want('F2'):
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6, 3.0), gridspec_kw=dict(width_ratios=[1.1, 1]))
+    K = (FS/10)**0.5   # slides: a slightly larger canvas, so that titles and labels do not collide
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(7.6*K, 3.0*K), gridspec_kw=dict(width_ratios=[1.1, 1]))
     # (a) stretched Gaussian, 10 fs -> ~300 fs, coloured by instantaneous wavelength
     tau0 = 10e-15; phi2 = R['phi2_10fs_to_0.3ps_fs2']*1e-30
     nu0 = O.c/0.8e-6; w0 = 2*np.pi*nu0
@@ -96,16 +98,17 @@ if want('F2'):
     for k in range(0, len(t)-1, 3):
         a1.plot(t[k:k+4]*1e15, f[k:k+4], color=wl_col(np.clip(lam_inst[k], 0.7, 1.0)), lw=1.0)
     a1.plot(t*1e15, env, color=NAVY, lw=0.8, ls='--')
-    a1.set_xlabel('време t (fs)'); a1.set_yticks([]); a1.set_title('(а) положителен чирп: дългите вълни отпред', fontsize=FS*0.9, color=NAVY)
-    a1.text(-430, -1.25, f'10 fs → {taus*1e15:.0f} fs при φ₂ = {phi2*1e30:.0f} fs²\n(носещата е разредена за яснота)', fontsize=FS*0.75, color=GREY)
-    a1.set_ylim(-1.35, 1.1)
+    a1.set_xlabel('време t (fs)'); a1.set_yticks([]); a1.set_title('(а) положителен чирп: дългите вълни отпред' if FS <= 10 else '(а) положителен чирп:\nдългите вълни отпред', fontsize=FS*0.9, color=NAVY)
+    a1.text(-430, -1.57, f'10 fs → {taus*1e15:.0f} fs при φ₂ = {phi2*1e30:.0f} fs²\n(носещата е разредена за яснота)', fontsize=FS*0.75, color=GREY)
+    a1.set_ylim(-1.65, 1.1)
     # (b) τ vs φ2
     p2 = np.logspace(1, 8, 400)*1e-30
     for t0, col in ((5e-15, SIG), (10e-15, IDL), (30e-15, PUMP)):
         a2.loglog(p2*1e30, O.tau_stretched(t0, p2)*1e12, color=col, label=f'τ₀ = {t0*1e15:.0f} fs')
     a2.axvspan(1e2, 3e4, color='#EEF3FA'); a2.axvspan(1e6, 1e8, color='#FFF4E6')
-    a2.text(1.3e2, 3.0e3, 'стъкло,\nчирповани\nогледала', fontsize=FS*0.72, color=NAVY)
-    a2.text(1.3e6, 3e3, 'решетки\n(Öffner,\nMartinez)', fontsize=FS*0.72, color=NAVY)
+    a2.set_ylim(3e-3, 1e7)   # място за надписите над кривите
+    a2.text(1.3e2, 6e6, 'стъкло,\nчирповани\nогледала', fontsize=FS*0.72, color=NAVY, va='top')
+    a2.text(1.3e6, 6e6, 'решетки\n(Öffner,\nMartinez)', fontsize=FS*0.72, color=NAVY, va='top')
     a2.axhline(1, color=GREY, lw=0.6, ls=':'); a2.axhline(1e3, color=GREY, lw=0.6, ls=':')
     a2.text(12, 1.25, '1 ps', fontsize=FS*0.7, color=GREY); a2.text(12, 1.25e3, '1 ns', fontsize=FS*0.7, color=GREY)
     a2.set_xlabel('GDD φ₂ (fs²)'); a2.set_ylabel('продължителност (ps)'); a2.legend(frameon=False, fontsize=FS*0.72, loc='lower right', bbox_to_anchor=(1.0, 0.02))

@@ -9,7 +9,7 @@
   n     = g/L_p      наситено усилване за обиколка в единици на пасивните загуби
   eps   = загуби от удвояване на напомпването при P_c = P_th (0 = без кристал за удвояване)
 Скоростни уравнения:
-  tau_p dP/dt = P (n − 1 − S − eps·P)
+  tau_ph dP/dt = P (n − 1 − S − eps·P)
   tau_s dS/dt = S (P − 1)
   tau_u dn/dt = sigma − n (1 + x·P)
 Функции: steady (стационарно решение), roots (собствени стойности на линеаризацията),
@@ -43,7 +43,7 @@ def roots(sigma, x, tu, tp, ts, eps=0.0):
     return np.linalg.eigvals(J)
 
 def roots_laser(sigma, tu, tp):
-    """Laser alone (OPO blocked). Variables p = P_c/P_sat, n. tau_p dp/dt = p(n-1), tau_u dn/dt = sigma - n(1+p)."""
+    """Laser alone (OPO blocked). Variables p = P_c/P_sat, n. tau_ph dp/dt = p(n-1), tau_u dn/dt = sigma - n(1+p)."""
     p0 = sigma - 1
     J = np.array([[0.0, p0 / tp], [-1 / tu, -sigma / tu]])
     return np.linalg.eigvals(J)
